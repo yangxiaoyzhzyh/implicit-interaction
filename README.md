@@ -94,7 +94,12 @@ encoder side down by aggregation.
 **`09_vex_simple/`** — the variant holds the parameter count equal to v(im) (1.23 million each);
 `results/vsimple_composition_44d.csv` is the nine-task, three-seed table of Section S1.
 
-**`10_ofet_transfer/`** — external validation on organic field-effect transistor device records. Nothing is downloaded at run time: `data/ofetnow_export.csv` is the 518-row database export, and the released OFETNow-ML pipeline (512-row training matrix, ten archived CV seeds, tuned XGBoost) must be cloned next to this directory (`git clone https://github.com/wonderingbiggy/OFETnow.git ofetnow_ml`) or pointed to with `OFETNOW_ML`. Training rows are aligned to the export by Morgan-fingerprint bit patterns (510 of 512), and the pooled encoder replaces the molecular block (2,048 fingerprint bits + 120 descriptors). Recursive feature elimination over the encoder's 2,048 dimensions (313 kept for mobility, 233 for carrier type) brings it level with the released pipeline on mobility (F1 0.843) and above it on carrier type (macro-F1 0.923 against 0.913); table 4 of the main text. `runs/rfecv_fast.log` is the full elimination curve, and `cache/ofet_enc.npz` caches the encoder vectors (294 unique SMILES x 8 pooled encoders).
+**`10_ofet_transfer/`** — external validation on OFET device records inside the released
+OFETNow-ML pipeline (clone it next to this directory or set `OFETNOW_ML`); rows are aligned
+to `data/ofetnow_export.csv` by fingerprint bit patterns and the pooled encoder replaces the
+molecular block. After RFECV pruning of the encoder's 2,048 dimensions (313 / 233 kept) it
+matches the released pipeline on mobility (F1 0.843) and exceeds it on carrier type
+(macro-F1 0.923 against 0.913); table 4 of the main text.
 
 **`figures/`** — `make_figures.py` writes `Figure2`--`Figure5` as PDF and PNG, one per data
 figure, under the same numbers as the captions.
