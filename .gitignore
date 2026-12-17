@@ -11,3 +11,8 @@ Thumbs.db
 
 # Local training artefacts
 *.err
+
+# DTA transfer: GraphDTA clone and large generated intermediates (rebuilt by scripts)
+11_dta_transfer/GraphDTA/
+11_dta_transfer/data/*.pt
+11_dta_transfer/runs/*/best.pt

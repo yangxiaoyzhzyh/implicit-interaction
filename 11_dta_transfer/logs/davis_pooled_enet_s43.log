@@ -1,0 +1,89 @@
+device: cuda | torch 2.6.0+cu126
+[data] davis: drugs 68 proteins 442 train 25046 test 5010 | lig_vec (68, 2048)
+[reduce] enet k=52 (drug-level mean of (y - protein mean over selection-train pairs))
+[split] train 20037 val 5009 test 5010
+[model] arm=pooled params total=1287713 trainable=1287713
+[ep    1] train_loss 3.69014 | val_mse 0.62651 | best_val 0.62651 @ep 1 *
+[ep    2] train_loss 0.73207 | val_mse 0.60943 | best_val 0.60943 @ep 2 *
+[ep    3] train_loss 0.68410 | val_mse 0.55586 | best_val 0.55586 @ep 3 *
+[ep    6] train_loss 0.64609 | val_mse 0.55367 | best_val 0.55367 @ep 6 *
+[ep    9] train_loss 0.62911 | val_mse 0.51299 | best_val 0.51299 @ep 9 *
+[ep   10] train_loss 0.59348 | val_mse 0.51543 | best_val 0.51299 @ep 9
+[ep   11] train_loss 0.57918 | val_mse 0.47806 | best_val 0.47806 @ep 11 *
+[ep   13] train_loss 0.57294 | val_mse 0.43867 | best_val 0.43867 @ep 13 *
+[ep   15] train_loss 0.48682 | val_mse 0.42791 | best_val 0.42791 @ep 15 *
+[ep   17] train_loss 0.48467 | val_mse 0.39637 | best_val 0.39637 @ep 17 *
+[ep   19] train_loss 0.46211 | val_mse 0.38274 | best_val 0.38274 @ep 19 *
+[ep   20] train_loss 0.43252 | val_mse 0.41992 | best_val 0.38274 @ep 19
+[ep   21] train_loss 0.43356 | val_mse 0.36672 | best_val 0.36672 @ep 21 *
+[ep   24] train_loss 0.40288 | val_mse 0.36000 | best_val 0.36000 @ep 24 *
+[ep   27] train_loss 0.39391 | val_mse 0.34796 | best_val 0.34796 @ep 27 *
+[ep   30] train_loss 0.38641 | val_mse 0.40841 | best_val 0.34796 @ep 27
+[ep   32] train_loss 0.41273 | val_mse 0.32394 | best_val 0.32394 @ep 32 *
+[ep   40] train_loss 0.35961 | val_mse 0.34594 | best_val 0.32394 @ep 32
+[ep   42] train_loss 0.32365 | val_mse 0.31190 | best_val 0.31190 @ep 42 *
+[ep   50] train_loss 0.31018 | val_mse 0.30786 | best_val 0.30786 @ep 50 *
+[ep   51] train_loss 0.29303 | val_mse 0.30449 | best_val 0.30449 @ep 51 *
+[ep   56] train_loss 0.29774 | val_mse 0.29740 | best_val 0.29740 @ep 56 *
+[ep   60] train_loss 0.28632 | val_mse 0.30082 | best_val 0.29740 @ep 56
+[ep   67] train_loss 0.27305 | val_mse 0.29169 | best_val 0.29169 @ep 67 *
+[ep   70] train_loss 0.27429 | val_mse 0.29359 | best_val 0.29169 @ep 67
+[ep   73] train_loss 0.25907 | val_mse 0.28821 | best_val 0.28821 @ep 73 *
+[ep   76] train_loss 0.24430 | val_mse 0.28675 | best_val 0.28675 @ep 76 *
+[ep   80] train_loss 0.24559 | val_mse 0.29467 | best_val 0.28675 @ep 76
+[ep   84] train_loss 0.23875 | val_mse 0.28629 | best_val 0.28629 @ep 84 *
+[ep   90] train_loss 0.23967 | val_mse 0.31779 | best_val 0.28629 @ep 84
+[ep   91] train_loss 0.24619 | val_mse 0.28351 | best_val 0.28351 @ep 91 *
+[ep   96] train_loss 0.22898 | val_mse 0.27714 | best_val 0.27714 @ep 96 *
+[ep  100] train_loss 0.22051 | val_mse 0.28906 | best_val 0.27714 @ep 96
+[ep  110] train_loss 0.22191 | val_mse 0.28304 | best_val 0.27714 @ep 96
+[ep  113] train_loss 0.21228 | val_mse 0.26703 | best_val 0.26703 @ep 113 *
+[ep  120] train_loss 0.21389 | val_mse 0.27993 | best_val 0.26703 @ep 113
+[ep  130] train_loss 0.20258 | val_mse 0.28493 | best_val 0.26703 @ep 113
+[ep  140] train_loss 0.20095 | val_mse 0.27961 | best_val 0.26703 @ep 113
+[ep  150] train_loss 0.19518 | val_mse 0.27870 | best_val 0.26703 @ep 113
+[ep  160] train_loss 0.18942 | val_mse 0.31340 | best_val 0.26703 @ep 113
+[ep  170] train_loss 0.21141 | val_mse 0.31077 | best_val 0.26703 @ep 113
+[ep  174] train_loss 0.17958 | val_mse 0.26572 | best_val 0.26572 @ep 174 *
+[ep  180] train_loss 0.18483 | val_mse 0.41594 | best_val 0.26572 @ep 174
+[ep  190] train_loss 0.17946 | val_mse 0.26807 | best_val 0.26572 @ep 174
+[ep  200] train_loss 0.17837 | val_mse 0.26896 | best_val 0.26572 @ep 174
+[ep  210] train_loss 0.17445 | val_mse 0.26459 | best_val 0.26459 @ep 210 *
+[ep  214] train_loss 0.18734 | val_mse 0.26449 | best_val 0.26449 @ep 214 *
+[ep  218] train_loss 0.17578 | val_mse 0.25863 | best_val 0.25863 @ep 218 *
+[ep  220] train_loss 0.18198 | val_mse 0.29578 | best_val 0.25863 @ep 218
+[ep  226] train_loss 0.17849 | val_mse 0.25751 | best_val 0.25751 @ep 226 *
+[ep  230] train_loss 0.16997 | val_mse 0.28898 | best_val 0.25751 @ep 226
+[ep  240] train_loss 0.16636 | val_mse 0.27783 | best_val 0.25751 @ep 226
+[ep  250] train_loss 0.15594 | val_mse 0.31675 | best_val 0.25751 @ep 226
+[ep  260] train_loss 0.16056 | val_mse 0.31534 | best_val 0.25751 @ep 226
+[ep  270] train_loss 0.15666 | val_mse 0.27030 | best_val 0.25751 @ep 226
+[ep  280] train_loss 0.16110 | val_mse 0.28329 | best_val 0.25751 @ep 226
+[ep  287] train_loss 0.14766 | val_mse 0.25558 | best_val 0.25558 @ep 287 *
+[ep  290] train_loss 0.15069 | val_mse 0.26057 | best_val 0.25558 @ep 287
+[ep  300] train_loss 0.16001 | val_mse 0.26008 | best_val 0.25558 @ep 287
+[ep  307] train_loss 0.14340 | val_mse 0.25360 | best_val 0.25360 @ep 307 *
+[ep  310] train_loss 0.14287 | val_mse 0.26173 | best_val 0.25360 @ep 307
+[ep  320] train_loss 0.14113 | val_mse 0.26778 | best_val 0.25360 @ep 307
+[ep  330] train_loss 0.13567 | val_mse 0.25897 | best_val 0.25360 @ep 307
+[ep  340] train_loss 0.13882 | val_mse 0.27365 | best_val 0.25360 @ep 307
+[ep  350] train_loss 0.13844 | val_mse 0.28686 | best_val 0.25360 @ep 307
+[ep  360] train_loss 0.13558 | val_mse 0.30209 | best_val 0.25360 @ep 307
+[ep  367] train_loss 0.13174 | val_mse 0.25131 | best_val 0.25131 @ep 367 *
+[ep  370] train_loss 0.13329 | val_mse 0.26168 | best_val 0.25131 @ep 367
+[ep  380] train_loss 0.13325 | val_mse 0.25893 | best_val 0.25131 @ep 367
+[ep  390] train_loss 0.13231 | val_mse 0.25940 | best_val 0.25131 @ep 367
+[ep  392] train_loss 0.13288 | val_mse 0.25049 | best_val 0.25049 @ep 392 *
+[ep  400] train_loss 0.13039 | val_mse 0.25170 | best_val 0.25049 @ep 392
+[ep  410] train_loss 0.12632 | val_mse 0.28784 | best_val 0.25049 @ep 392
+[ep  420] train_loss 0.12686 | val_mse 0.25439 | best_val 0.25049 @ep 392
+[ep  430] train_loss 0.12762 | val_mse 0.27593 | best_val 0.25049 @ep 392
+[ep  440] train_loss 0.12826 | val_mse 0.26736 | best_val 0.25049 @ep 392
+[ep  450] train_loss 0.12193 | val_mse 0.27529 | best_val 0.25049 @ep 392
+[ep  460] train_loss 0.11812 | val_mse 0.27361 | best_val 0.25049 @ep 392
+[ep  470] train_loss 0.12354 | val_mse 0.30248 | best_val 0.25049 @ep 392
+[ep  480] train_loss 0.12312 | val_mse 0.27154 | best_val 0.25049 @ep 392
+[ep  490] train_loss 0.12520 | val_mse 0.28193 | best_val 0.25049 @ep 392
+[ep  492] train_loss 0.11818 | val_mse 0.25518 | best_val 0.25049 @ep 392
+[early stop] no val improvement for 100 epochs
+[FINAL] davis pooled(reduce=enet) seed 43 | best_epoch 392 | test MSE 0.2683 RMSE 0.5180 Pearson 0.8182 Spearman 0.6865 CI 0.8800 | 202.3s

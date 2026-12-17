@@ -1,0 +1,43 @@
+{
+  "dataset": "kiba",
+  "arm": "gin",
+  "reduce": "none",
+  "seed": 42,
+  "best_epoch": 945,
+  "epochs_run": 1000,
+  "best_val_mse": 0.17171807341853212,
+  "test": {
+    "mse": 0.16640103075429258,
+    "rmse": 0.4079228245076421,
+    "pearson": 0.8694617260318994,
+    "spearman": 0.8575762399466855,
+    "ci": 0.8715573598204996
+  },
+  "n_train": 78836,
+  "n_val": 19709,
+  "n_test": 19709,
+  "params_total": 1297505,
+  "params_trainable": 1297505,
+  "elapsed_sec": 4626.1,
+  "args": {
+    "dataset": "kiba",
+    "arm": "gin",
+    "reduce": "none",
+    "reduced_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data\\reduced",
+    "seed": 42,
+    "split_seed": 42,
+    "data_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data",
+    "out": "C:/软件/WorkBuddyProject/binding_transfer_pack/output/runs/kiba_gin_s42",
+    "epochs": 1000,
+    "patience": 100,
+    "batch_size": 512,
+    "lr": 0.0005,
+    "val_frac": 0.2,
+    "device": "cuda",
+    "threads": 0,
+    "max_train": null,
+    "max_val": null,
+    "max_test": null
+  },
+  "protocol": "GraphDTA official setting1 split; val-split from train; best by val MSE; test once"
+}

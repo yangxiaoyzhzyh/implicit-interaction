@@ -1,0 +1,43 @@
+{
+  "dataset": "davis",
+  "arm": "pooled",
+  "reduce": "enet",
+  "seed": 44,
+  "best_epoch": 651,
+  "epochs_run": 751,
+  "best_val_mse": 0.24959771695882177,
+  "test": {
+    "mse": 0.26071418276687425,
+    "rmse": 0.510601784923314,
+    "pearson": 0.8214951222724044,
+    "spearman": 0.6888888378147385,
+    "ci": 0.8818517626262494
+  },
+  "n_train": 20037,
+  "n_val": 5009,
+  "n_test": 5010,
+  "params_total": 1287713,
+  "params_trainable": 1287713,
+  "elapsed_sec": 308.3,
+  "args": {
+    "dataset": "davis",
+    "arm": "pooled",
+    "reduce": "enet",
+    "reduced_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data\\reduced",
+    "seed": 44,
+    "split_seed": 42,
+    "data_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data",
+    "out": "C:/软件/WorkBuddyProject/binding_transfer_pack/output/runs/davis_pooled_enet_s44",
+    "epochs": 1000,
+    "patience": 100,
+    "batch_size": 512,
+    "lr": 0.0005,
+    "val_frac": 0.2,
+    "device": "cuda",
+    "threads": 0,
+    "max_train": null,
+    "max_val": null,
+    "max_test": null
+  },
+  "protocol": "GraphDTA official setting1 split; val-split from train; best by val MSE; test once"
+}

@@ -43,9 +43,10 @@ encoder that training shapes.
 | `05_seed_stability/` | twenty seeds of both arms on MON, two on SPE, and a finite-pool synthetic scan; `scripts/stability_table.py` and `scripts/pool_scan.py` rebuild the tables | Table S8, Table S11 |
 | `06_transfer/` | eight per-task encoder checkpoints and their vector cache | feeds `08` |
 | `07_indistribution/` | official five-fold random CV, eight tasks | Section S3 |
-| `08_small_labels/` | hundred-label comparison of encoders and descriptors | Table 3; Section S7 |
+| `08_small_labels/` | hundred-label comparison of encoders and descriptors | Table S7; Section S7 |
 | `09_vex_simple/` | parameter-matched whole-graph variant | Section S1 |
-| `10_ofet_transfer/` | external check on OFET device records: the pooled encoder replaces the molecular block inside the released OFETNow-ML pipeline | Table 4; Methods (SM) |
+| `10_ofet_transfer/` | external check on OFET device records: the pooled encoder replaces the molecular block inside the released OFETNow-ML pipeline | Table 3; Methods (SM) |
+| `11_dta_transfer/` | external check on protein--ligand binding: the pooled encoder replaces the ligand GIN encoder in the GraphDTA pipeline (Davis, KIBA) | Table 4; Methods (SM) |
 | `figures/` | the four data figures as PDF and PNG, plus `make_figures.py` | Figs. 2--5 |
 
 Each extrapolation directory has the same layers: `summary.csv` (the normalised table),
@@ -88,7 +89,7 @@ are what `08_small_labels/` reads. Training uses each task's full data, 100 epoc
 `runs/baselines*.csv` hold the published benchmark values these are compared against.
 
 **`08_small_labels/`** — `summary.csv` is the full grid, 192 rows = 2 protocols × 4 feature sets
-× 3 aggregations × 8 tasks; Table 3 reports the best cell per task and Section S7 breaks the
+× 3 aggregations × 8 tasks; table S7 reports the best cell per task and Section S7 breaks the
 encoder side down by aggregation.
 
 **`09_vex_simple/`** — the variant holds the parameter count equal to v(im) (1.23 million each);
@@ -99,7 +100,28 @@ OFETNow-ML pipeline (clone it next to this directory or set `OFETNOW_ML`); rows 
 to `data/ofetnow_export.csv` by fingerprint bit patterns and the pooled encoder replaces the
 molecular block. After RFECV pruning of the encoder's 2,048 dimensions (313 / 233 kept) it
 matches the released pipeline on mobility (F1 0.843) and exceeds it on carrier type
-(macro-F1 0.923 against 0.913); table 4 of the main text.
+(macro-F1 0.923 against 0.913); table 3 of the main text.
+
+**`11_dta_transfer/`** — external validation on protein--ligand binding affinity inside the
+released GraphDTA pipeline (clone its repository to `11_dta_transfer/GraphDTA` or set
+`GRAPHDTA_ROOT`; its Davis and KIBA data and official folds are read from there). Graphs,
+protein tokens and the frozen pooled encoder vectors are built by `scripts/build_data.py`
+(uses `06_transfer/ckpt`); three supervised reductions fitted on the training set alone
+(Ridge, ElasticNet, XGBoost RFECV; 384 / 512, 52 / 357, 48 / 328 dimensions on Davis / KIBA)
+reduce the 2,048-dimensional pooled vector before the original linear projection. Protein
+encoder, readout and training protocol are unchanged; both arms are re-trained under the same
+protocol (checkpoints selected on a held-out 20% of the training split, test evaluated once,
+seeds 42/43/44). On KIBA the pooled encoder raises the concordance index from 0.8608 to 0.8844
+(best, Ridge; 0.8812 and 0.8786 for ElasticNet and XGBoost RFECV); on Davis it matches the GIN
+baseline within seed spread (0.8743--0.8792 against 0.8798); table 4 of the main text. Large
+intermediates (`data/*.pt`, GraphDTA clone) and model weights (`runs/*/best.pt`) are not
+shipped; scripts, `data/reduced/` (selected features and summaries), `runs/` (results and
+test predictions), `logs/` and `result_table.csv` are. Rebuild with
+`python 11_dta_transfer/scripts/build_data.py`,
+`python 11_dta_transfer/scripts/reduce_features.py`,
+`bash 11_dta_transfer/scripts/run_all.sh 42 43 44` and
+`python 11_dta_transfer/scripts/summarize.py` (requires the GraphDTA clone, the 06_transfer
+checkpoints, and `torch_geometric`, `rdkit`, `networkx`, `scikit-learn`, `xgboost`).
 
 **`figures/`** — `make_figures.py` writes `Figure2`--`Figure5` as PDF and PNG, one per data
 figure, under the same numbers as the captions.
@@ -152,8 +174,8 @@ cosine annealing, targets standardised with training statistics, seeds 42/43/44.
 
 ## Requirements
 
-`torch`, `torch-geometric`, `rdkit`, `numpy`, `pandas`, `xgboost`. The task registry
-(`common/spec.py`) is the single source of task definitions.
+`torch`, `torch-geometric`, `rdkit`, `numpy`, `pandas`, `scikit-learn`, `networkx`, `xgboost`.
+The task registry (`common/spec.py`) is the single source of task definitions.
 
 ## License
 

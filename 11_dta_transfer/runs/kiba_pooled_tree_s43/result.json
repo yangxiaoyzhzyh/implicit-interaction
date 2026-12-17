@@ -1,0 +1,43 @@
+{
+  "dataset": "kiba",
+  "arm": "pooled",
+  "reduce": "tree",
+  "seed": 43,
+  "best_epoch": 779,
+  "epochs_run": 879,
+  "best_val_mse": 0.15837219980698342,
+  "test": {
+    "mse": 0.15848421597864035,
+    "rmse": 0.39810076108774317,
+    "pearson": 0.8757622093208939,
+    "spearman": 0.8668974826016608,
+    "ci": 0.8789918001922001
+  },
+  "n_train": 78836,
+  "n_val": 19709,
+  "n_test": 19709,
+  "params_total": 1323041,
+  "params_trainable": 1323041,
+  "elapsed_sec": 1550.6,
+  "args": {
+    "dataset": "kiba",
+    "arm": "pooled",
+    "reduce": "tree",
+    "reduced_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data\\reduced",
+    "seed": 43,
+    "split_seed": 42,
+    "data_dir": "C:\\软件\\WorkBuddyProject\\binding_transfer_pack\\binding_transfer_pack_20261216\\binding_transfer\\data",
+    "out": "C:/软件/WorkBuddyProject/binding_transfer_pack/output/runs/kiba_pooled_tree_s43",
+    "epochs": 1000,
+    "patience": 100,
+    "batch_size": 512,
+    "lr": 0.0005,
+    "val_frac": 0.2,
+    "device": "cuda",
+    "threads": 0,
+    "max_train": null,
+    "max_val": null,
+    "max_test": null
+  },
+  "protocol": "GraphDTA official setting1 split; val-split from train; best by val MSE; test once"
+}
