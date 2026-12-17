@@ -102,26 +102,15 @@ molecular block. After RFECV pruning of the encoder's 2,048 dimensions (313 / 23
 matches the released pipeline on mobility (F1 0.843) and exceeds it on carrier type
 (macro-F1 0.923 against 0.913); table 3 of the main text.
 
-**`11_dta_transfer/`** — external validation on protein--ligand binding affinity inside the
-released GraphDTA pipeline (clone its repository to `11_dta_transfer/GraphDTA` or set
-`GRAPHDTA_ROOT`; its Davis and KIBA data and official folds are read from there). Graphs,
-protein tokens and the frozen pooled encoder vectors are built by `scripts/build_data.py`
-(uses `06_transfer/ckpt`); three supervised reductions fitted on the training set alone
-(Ridge, ElasticNet, XGBoost RFECV; 384 / 512, 52 / 357, 48 / 328 dimensions on Davis / KIBA)
-reduce the 2,048-dimensional pooled vector before the original linear projection. Protein
-encoder, readout and training protocol are unchanged; both arms are re-trained under the same
-protocol (checkpoints selected on a held-out 20% of the training split, test evaluated once,
-seeds 42/43/44). On KIBA the pooled encoder raises the concordance index from 0.8608 to 0.8844
-(best, Ridge; 0.8812 and 0.8786 for ElasticNet and XGBoost RFECV); on Davis it matches the GIN
-baseline within seed spread (0.8743--0.8792 against 0.8798); table 4 of the main text. Large
-intermediates (`data/*.pt`, GraphDTA clone) and model weights (`runs/*/best.pt`) are not
-shipped; scripts, `data/reduced/` (selected features and summaries), `runs/` (results and
-test predictions), `logs/` and `result_table.csv` are. Rebuild with
-`python 11_dta_transfer/scripts/build_data.py`,
-`python 11_dta_transfer/scripts/reduce_features.py`,
-`bash 11_dta_transfer/scripts/run_all.sh 42 43 44` and
-`python 11_dta_transfer/scripts/summarize.py` (requires the GraphDTA clone, the 06_transfer
-checkpoints, and `torch_geometric`, `rdkit`, `networkx`, `scikit-learn`, `xgboost`).
+**`11_dta_transfer/`** — external validation on protein--ligand binding inside the released
+GraphDTA pipeline (clone it to `11_dta_transfer/GraphDTA` or set `GRAPHDTA_ROOT`). The frozen
+pooled encoder replaces the GIN ligand encoder after a training-set reduction (Ridge,
+ElasticNet or XGBoost RFECV; 384 / 512, 52 / 357, 48 / 328 dimensions on Davis / KIBA); both
+arms are re-trained with validation-selected checkpoints. On KIBA the concordance index rises
+from 0.8608 to 0.8844 (best, Ridge); on Davis it stays within seed spread (0.8743--0.8792
+against 0.8798); table 4 of the main text. Scripts, `data/reduced/`, `runs/`, `logs/` and
+`result_table.csv` are shipped; the large intermediates (`data/*.pt`, GraphDTA clone, model
+weights) are rebuilt or supplied locally.
 
 **`figures/`** — `make_figures.py` writes `Figure2`--`Figure5` as PDF and PNG, one per data
 figure, under the same numbers as the captions.
