@@ -98,7 +98,8 @@ encoder side down by aggregation.
 **`10_ofet_transfer/`** — external validation on OFET device records inside the released
 OFETNow-ML pipeline (clone it next to this directory or set `OFETNOW_ML`); rows are aligned
 to `data/ofetnow_export.csv` by fingerprint bit patterns and the pooled encoder replaces the
-molecular block. After RFECV pruning of the encoder's 2,048 dimensions (313 / 233 kept) it
+molecular block. After RFECV over the pooled encoder's 2,048 dimensions together with the 45
+processing/device features (313 / 233 kept, including 15 / 12 processing/device features) it
 matches the released pipeline on mobility (F1 0.843) and exceeds it on carrier type
 (macro-F1 0.923 against 0.913); table 3 of the main text.
 
