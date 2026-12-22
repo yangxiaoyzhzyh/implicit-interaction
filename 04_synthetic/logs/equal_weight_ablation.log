@@ -1,0 +1,17 @@
+device=cpu | family=add_pair | lam=0.0 | seeds=[42, 43, 44] | epochs=300 | n_train=5000 | n_test=2000 | train_ks=(1, 2) | test_ks=(3, 5, 10, 20)
+params: {'v(im)': 30241, 'v(im)-unweighted': 30361, 'v(ex)': 30145}
+C:\Users\yangx\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\torch\nn\modules\transformer.py:529: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\aten\src\ATen\NestedTensorImpl.cpp:182.)
+  output = torch._nested_tensor_from_mask(
+[seed=42] v(im): 3:0.9998,5:0.9998,10:0.9997,20:0.9994 | v(im)-unweighted: 3:0.9934,5:0.9736,10:0.8503,20:0.1398 | v(ex): 3:0.9831,5:0.9292,10:0.8525,20:0.8077 | 75.6s
+[seed=43] v(im): 3:0.9999,5:0.9998,10:0.9998,20:0.9997 | v(im)-unweighted: 3:0.9938,5:0.9704,10:0.7771,20:-0.8319 | v(ex): 3:0.9851,5:0.9381,10:0.8519,20:0.8001 | 78.5s
+[seed=44] v(im): 3:0.9998,5:0.9998,10:0.9998,20:0.9996 | v(im)-unweighted: 3:0.9931,5:0.9664,10:0.8332,20:0.0141 | v(ex): 3:0.9851,5:0.9347,10:0.8549,20:0.7884 | 68.9s
+
+=== add_pair λ=0.0 ===
+   K               v(im)    v(im)-unweighted               v(ex)
+   3       0.9999±0.0000       0.9934±0.0003       0.9844±0.0012
+   5       0.9998±0.0000       0.9701±0.0036       0.9340±0.0045
+  10       0.9997±0.0001       0.8202±0.0383       0.8531±0.0016
+  20       0.9996±0.0001      -0.2260±0.5285       0.7987±0.0097
+
+saved C:\Users\yangx\v3-mixture-token\two-extrapolation-axes\04_synthetic\runs\equal_weight_ablation.csv
+saved C:\Users\yangx\v3-mixture-token\two-extrapolation-axes\04_synthetic\runs\equal_weight_ablation_summary.csv | elapsed 223.0s

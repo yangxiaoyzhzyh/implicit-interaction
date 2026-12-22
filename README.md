@@ -39,7 +39,7 @@ encoder that training shapes.
 | `01_composition/` | component-count extrapolation (nine tasks, four arms) | Table 1; Sections S2, S6 |
 | `02_unseen_molecules/` | component-identity extrapolation (six tasks) | Section S4 |
 | `03_target_value/` | target-value (extreme) extrapolation (ten tasks) | Section S5 |
-| `04_synthetic/` | synthetic exactly-additive target, plus the label-noise and aggregation-order sweeps | Table 2; Tables S9--S10 |
+| `04_synthetic/` | synthetic exactly-additive target, equal-weight aggregation ablation, plus label-noise and aggregation-order sweeps | Fig. 4; Tables S8--S10 |
 | `05_seed_stability/` | twenty seeds of both arms on MON, two on SPE, and a finite-pool synthetic scan; `scripts/stability_table.py` and `scripts/pool_scan.py` rebuild the tables | Table S8, Table S11 |
 | `06_transfer/` | eight per-task encoder checkpoints and their vector cache | feeds `08` |
 | `07_indistribution/` | official five-fold random CV, eight tasks | Section S3 |
@@ -130,6 +130,14 @@ seed pairs of Table S8. Nothing in this directory is needed to reproduce the mai
 **`04_synthetic/scripts/synth_noise.py`** — the label-noise sweep of Table S9; it reuses the
 same additive generator and writes `runs/synth_noise.csv`. The aggregation used for the
 `linear` rows is available as `--agg linear` (weight $\alpha\propto\epsilon+w\,s$, both learnt).
+
+**`04_synthetic/scripts/synth_equal_weight.py`** — equal-weight aggregation ablation on the
+exactly additive target (`add_pair`, $\lambda=0$): it compares `v(im)` (mole-fraction weighted
+sum), `v(im)-unweighted` (masked equal-weight sum over $E_\theta([x_i,w_i])$, with the mole
+fraction as an extra component input) and `v(ex)` under the same protocol as `synth_routes.py`
+(300 epochs, seeds 42/43/44). It writes `runs/equal_weight_ablation.csv` (per seed) and
+`runs/equal_weight_ablation_summary.csv` (mean/s.d.; paper Table S8), with the stdout log in
+`logs/equal_weight_ablation.log`.
 
 ## Reproducing a table
 
