@@ -39,7 +39,7 @@ encoder that training shapes.
 | `01_composition/` | component-count extrapolation (nine tasks, four arms) | Table 1; Sections S2, S6 |
 | `02_unseen_molecules/` | component-identity extrapolation (six tasks) | Section S4 |
 | `03_target_value/` | target-value (extreme) extrapolation (ten tasks) | Section S5 |
-| `04_synthetic/` | synthetic exactly-additive target, equal-weight aggregation ablation, plus label-noise and aggregation-order sweeps | Fig. 4; Tables S8--S10 |
+| `04_synthetic/` | synthetic exactly-additive target, equal-weight aggregation ablation, label-noise and aggregation-order sweeps, and fixed-weight plus learnable residual weights | Fig. 4; Tables S8--S10 |
 | `05_seed_stability/` | twenty seeds of both arms on MON, two on SPE, and a finite-pool synthetic scan; `scripts/stability_table.py` and `scripts/pool_scan.py` rebuild the tables | Table S8, Table S11 |
 | `06_transfer/` | eight per-task encoder checkpoints and their vector cache | feeds `08` |
 | `07_indistribution/` | official five-fold random CV, eight tasks | Section S3 |
@@ -47,7 +47,7 @@ encoder that training shapes.
 | `09_vex_simple/` | parameter-matched whole-graph variant | Section S1 |
 | `10_ofet_transfer/` | external check on OFET device records: the pooled encoder replaces the molecular block inside the released OFETNow-ML pipeline | Table 3; Methods (SM) |
 | `11_dta_transfer/` | external check on protein--ligand binding: the pooled encoder replaces the ligand GIN encoder in the GraphDTA pipeline (Davis, KIBA) | Table 4; Methods (SM) |
-| `figures/` | the four data figures as PDF and PNG, plus `make_figures.py` | Figs. 2--5 |
+| `figures/` | current paper figure assets and scripts (`make_additive_figure.py`, `make_deviation_figure.py`) | Figs. 2--4 |
 
 Each extrapolation directory has the same layers: `summary.csv` (the normalised table),
 `runs/` (raw rows as the scripts write them) and `logs/` (one log per run). `09_vex_simple/`
@@ -113,8 +113,13 @@ against 0.8798); table 4 of the main text. Scripts, `data/reduced/`, `runs/`, `l
 `result_table.csv` are shipped; the large intermediates (`data/*.pt`, GraphDTA clone, model
 weights) are rebuilt or supplied locally.
 
-**`figures/`** — `make_figures.py` writes `Figure2`--`Figure5` as PDF and PNG, one per data
-figure, under the same numbers as the captions.
+**`figures/`** — current-paper figure assets and the scripts that regenerate them:
+`make_additive_figure.py` reads `04_synthetic/runs/equal_weight_ablation_summary.csv` and
+writes `Fig4_additive_target.{pdf,png,svg,eps}` (paper Fig. 3, `v(im)` and `v(ex)` only, the
+canonical Table S8 values); `make_deviation_figure.py` retrains the synthetic `v(ex)` model
+for seeds 42--44, extracts normalized CLS attention, and writes
+`Fig_attention_deviation.{pdf,png}` plus `04_synthetic/runs/attention_deviation_stats.csv`
+(paper Fig. 4). `Fig3_coverage.*` is the paper Fig. 2 asset.
 
 **`05_seed_stability/`** — the engine writes the CLS attention over component tokens
 (`--save-attn`, `--save-attn-all` also dumps the training mixtures) and one encoding per
@@ -137,7 +142,22 @@ sum), `v(im)-unweighted` (masked equal-weight sum over $E_\theta([x_i,w_i])$, wi
 fraction as an extra component input) and `v(ex)` under the same protocol as `synth_routes.py`
 (300 epochs, seeds 42/43/44). It writes `runs/equal_weight_ablation.csv` (per seed) and
 `runs/equal_weight_ablation_summary.csv` (mean/s.d.; paper Table S8), with the stdout log in
-`logs/equal_weight_ablation.log`.
+`logs/equal_weight_ablation.log`. This 300-epoch run is the canonical source for the
+paper's additive-target numbers: `synth_add_pair*.csv`, `synth_add_pair_3seeds_summary.csv`
+and the `add_pair` rows of `04_synthetic/summary.csv` have been regenerated from it, and
+`synth_routes.py` now defaults to 300 epochs (it previously defaulted to 150).
+
+**`04_synthetic/scripts/synth_fixed_extra.py`** — fixed first-order aggregation plus a
+learnable extra weight on the same additive target (seeds 42--46, 300 epochs, noise levels
+0.0/0.1/0.2 added to training labels only). Starting from the fixed-weight synthetic v(im),
+a two-layer MLP (hidden width 64) on $[v_i,w_i]$ produces a scalar score, multiplied by a
+learnable scale initialised at zero, to give an extra weight $\Delta_i$. It compares the
+fixed weights against the unnormalised residual $\alpha_i=w_i+\Delta_i$ and the normalised
+residual $\alpha_i\propto w_i\exp(\Delta_i)$. On clean labels the extra branch stays almost
+inactive (K=20: $R^2$ 0.9997 and 0.9996 vs 0.9998 fixed); with noise it falls (noise 0.1,
+K=20: 0.779 and 0.965 vs 0.983; noise 0.2: $-0.435$ and 0.846 vs 0.921). Runs are in
+`runs/fixed_extra_weights.csv` / `runs/fixed_extra_weights_summary.csv` (paper Table S10,
+bottom rows), with logs `logs/fixed_extra_weights_noise{0,01,02}.log`.
 
 ## Reproducing a table
 

@@ -217,7 +217,7 @@ def run_one(family, lam, seed, epochs, n_train, n_test, device, verbose=False,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seeds', type=int, nargs='+', default=[42, 43])
-    ap.add_argument('--epochs', type=int, default=150)
+    ap.add_argument('--epochs', type=int, default=300)
     ap.add_argument('--n-train', type=int, default=5000)
     ap.add_argument('--n-test', type=int, default=2000)
     ap.add_argument('--families', nargs='+', default=list(FAMILIES))
