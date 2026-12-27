@@ -80,23 +80,7 @@ def attn_weights(model, X, W, M):
     return alpha
 
 
-def bin_stats(w, r, n_bins=12):
-    """Quantile-binned mean residual and standard error; returns (x, mean, sem)."""
-    q = np.quantile(w, np.linspace(0, 1, n_bins + 1))
-    q = np.unique(q)
-    xs, ms, es = [], [], []
-    for a, b in zip(q[:-1], q[1:]):
-        mask = (w >= a) & (w <= b if b == q[-1] else w < b)
-        if mask.sum() < 5:
-            continue
-        rr = r[mask]
-        xs.append(float(w[mask].mean()))
-        ms.append(float(rr.mean()))
-        es.append(float(rr.std(ddof=1) / np.sqrt(len(rr))))
-    return np.array(xs), np.array(ms), np.array(es)
 
-
-def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     torch.set_num_threads(8)
     print(f'device={device} seeds={SEEDS} epochs={EPOCHS}', flush=True)
@@ -142,9 +126,12 @@ def main():
     fig, axes = plt.subplots(2, 2, figsize=(5.1, 3.95), sharex=True, sharey=True)
     axes = axes.ravel()
     all_r = np.concatenate([np.concatenate(data[k]['r']) for k in TEST_KS])
-    lo, hi = np.quantile(all_r, [0.005, 0.995])
-    pad = 0.05 * (hi - lo)
-    ylim = (lo - pad, hi + pad)
+    qs = np.quantile(all_r, [0.0, 0.001, 0.005, 0.995, 0.999, 1.0])
+    print('residual quantiles [min,0.1%,0.5%,99.5%,99.9%,max]:',
+          np.round(qs, 4).tolist(), flush=True)
+    lim = np.ceil(max(abs(qs[1]), abs(qs[4])) / 0.05) * 0.05
+    ylim = (-lim, lim)
+    print('shared ylim:', ylim, flush=True)
 
     for ax, k in zip(axes, TEST_KS):
         w = np.concatenate(data[k]['w'])
@@ -153,10 +140,9 @@ def main():
         tv_sd = float(tv.std(ddof=1))
         hb = ax.hexbin(w, r, gridsize=42, extent=(0, 1, ylim[0], ylim[1]),
                        cmap='Blues', bins='log', mincnt=1, linewidths=0, alpha=0.9)
-        bx, by, be = bin_stats(w, r, n_bins=12)
-        ax.errorbar(bx, by, yerr=be, fmt='o-', color='#b03a2e', ms=2.3, lw=0.9,
-                    elinewidth=0.8, capsize=0, zorder=4,
-                    label='binned mean $\\pm$ s.e.m.')
+        bx, by, _ = bin_stats(data[k]['w'], data[k]['r'], n_bins=12)
+        ax.plot(bx, by, 'o-', color='#b03a2e', ms=2.8, lw=0.9, zorder=4,
+                label='quantile-binned mean')
         ax.axhline(0, color='0.15', ls='--', lw=0.9)
         ax.set_title(f'$K={k}$   TV $= {tv.mean():.3f} \\pm {tv_sd:.3f}$', pad=4)
         ax.set_xlim(0, 1)
