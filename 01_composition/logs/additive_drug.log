@@ -1,0 +1,2 @@
+drug | drug_composition.npz | 组分 169 + 条件 1 | train 2490 / test 24223 | R = 0.6248
+写出 01_composition/runs/additive_drug_composition.csv

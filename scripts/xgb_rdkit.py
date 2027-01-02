@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'common'))
 
-from spec import load_records, spec_of  # noqa: E402
+from spec import load_records, spec_of, mole_fractions  # noqa: E402
 
 CACHE = os.path.join(HERE, '_desc_cache.json')
 NDESC = len(Descriptors.descList)
@@ -76,8 +76,8 @@ def build(task, data_base, cache):
     for i in range(len(rows)):
         row = df.loc[rows[i]]
         k = len(comps[i])
-        if 'cmp_mole_fractions' in df.columns:
-            w = [float(v) for v in ast.literal_eval(row['cmp_mole_fractions'])]
+        if tk['kind'] == 'drug' or 'cmp_mole_fractions' in df.columns:
+            w = [float(v) for v in mole_fractions(row, tk['kind'])]
         else:
             w = [1.0 / k] * k
         w = (w[:k] + [0.0] * max(0, k - len(w)))
@@ -123,7 +123,7 @@ def main():
         if key not in sp:
             return np.array([], dtype=int)
         return np.array([pos[int(x)] for x in sp[key]
-                         if int(x) in pos and ok[pos[int(x)]]])
+                         if int(x) in pos and ok[pos[int(x)]]], dtype=int)
 
     tr = np.concatenate([to_pos('train_idx'), to_pos('val_idx')])
     te = to_pos('test_idx')

@@ -19,7 +19,7 @@ from torch_geometric.utils import scatter, to_dense_batch
 
 RDLogger.DisableLog('rdApp.*')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from spec import spec_of, load_records  # noqa: E402
+from spec import spec_of, load_records, mole_fractions  # noqa: E402
 from encoder import Encoder  # noqa: E402
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
@@ -327,9 +327,8 @@ def main():
     for i, r in enumerate(rows):
         row = df.loc[r]
         k = len(comps[pos[r]])
-        if 'cmp_mole_fractions' in df.columns:
-            mf = [float(v) for v in _ast.literal_eval(
-                row['cmp_mole_fractions'])]
+        if tk['kind'] == 'drug' or 'cmp_mole_fractions' in df.columns:
+            mf = [float(v) for v in mole_fractions(row, tk['kind'])]
         else:
             mf = [1.0 / k] * k
         if len(mf) > k:

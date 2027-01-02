@@ -40,7 +40,7 @@ encoder that training shapes.
 | `02_unseen_molecules/` | component-identity extrapolation (six tasks) | Section S4 |
 | `03_target_value/` | target-value (extreme) extrapolation (ten tasks) | Section S5 |
 | `04_synthetic/` | synthetic exactly-additive target, equal-weight aggregation ablation, label-noise and aggregation-order sweeps, and fixed-weight plus learnable residual weights | Fig. 4; Tables S8--S10 |
-| `05_seed_stability/` | twenty seeds of both arms on MON, two on SPE, and a finite-pool synthetic scan; `scripts/stability_table.py` and `scripts/pool_scan.py` rebuild the tables | Table S8, Table S11 |
+| `05_seed_stability/` | two seeds on SPE and a finite-pool synthetic scan; `scripts/stability_table.py` and `scripts/pool_scan.py` rebuild the tables | Table S11, Table S12 |
 | `06_transfer/` | eight per-task encoder checkpoints and their vector cache | feeds `08` |
 | `07_indistribution/` | official five-fold random CV, eight tasks | Section S3 |
 | `08_small_labels/` | hundred-label comparison of encoders and descriptors | Table S7; Section S7 |
@@ -123,14 +123,12 @@ for seeds 42--44, extracts normalized CLS attention, and writes
 
 **`05_seed_stability/`** — the engine writes the CLS attention over component tokens
 (`--save-attn`, `--save-attn-all` also dumps the training mixtures) and one encoding per
-unique component (`--save-emb`); `scripts/compare_seeds.py` turns those files into the
-per-seed-pair table. `runs/summary_seeds.csv` holds the twenty test $R$ values per arm
-(`v(im)` 0.913 $\pm$ 0.022, `v(ex)` 0.833 $\pm$ 0.027) and `runs/pair_summary.csv` the 190
-seed pairs of Table S8. Nothing in this directory is needed to reproduce the main tables.
+unique component (`--save-emb`); `scripts/stability_table.py` turns those files into the
+per-seed-pair table. `runs/summary_spe.csv` holds the two SPE test $R$ values.
 
-   `attn/` holds the CLS attention of the four runs that table S8 uses (MON seeds 42 and 61, SPE seeds 42 and 44), so the table can be rebuilt without retraining: `python 05_seed_stability/scripts/stability_table.py --out 05_seed_stability/runs/stability_table.csv`.
+   `attn/` holds the CLS attention of the two SPE runs (seeds 42 and 44), so the table can be rebuilt without retraining: `python 05_seed_stability/scripts/stability_table.py --attn-dir 05_seed_stability/attn --pairs spe:42:44 --out 05_seed_stability/runs/stability_table.csv`.
 
-   `scripts/pool_scan.py` is the finite-pool synthetic scan of table S11: a fixed pool of components, mixtures of one and two components in training, and the number of training mixtures set by the mean number of appearances per component. `runs/pool_scan_100.csv` holds the 100-component block; `scripts/pool100.sh` runs the sweep.
+   `scripts/pool_scan.py` is the finite-pool synthetic scan of Table S12: a fixed pool of components, mixtures of one and two components in training, and the number of training mixtures set by the mean number of appearances per component. `runs/pool_scan_100.csv` holds the 100-component block; `scripts/pool100.sh` runs the sweep.
 
 **`04_synthetic/scripts/synth_noise.py`** — the label-noise sweep of Table S9; it reuses the
 same additive generator and writes `runs/synth_noise.csv`. The aggregation used for the

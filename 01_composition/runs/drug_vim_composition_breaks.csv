@@ -1,0 +1,10 @@
+task,model,split,seed,group_type,group,n,R,MAE
+drug,vim,composition,42,K,K=3,24223,0.6908,0.8437
+drug,vim,composition,42,subset,seen,18259,0.8094,0.7190
+drug,vim,composition,42,subset,unseen,5964,0.1601,1.2257
+drug,vim,composition,43,K,K=3,24223,0.6884,0.8403
+drug,vim,composition,43,subset,seen,18259,0.8074,0.7028
+drug,vim,composition,43,subset,unseen,5964,0.1764,1.2614
+drug,vim,composition,44,K,K=3,24223,0.7157,0.7440
+drug,vim,composition,44,subset,seen,18259,0.8140,0.6360
+drug,vim,composition,44,subset,unseen,5964,0.2547,1.0746

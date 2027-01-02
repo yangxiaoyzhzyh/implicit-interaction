@@ -1,0 +1,17 @@
+DEV cuda rows 11350 test mixtures 2406 missing graphs 0
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/transformer.py:408: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at ../aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+seed 42 | test mixtures 2406
+  drop top-attention: median 0.2807 mean 0.6134
+  drop random:        median 0.2005 mean 0.3980
+  ratio of means: 1.541
+  ratio of medians: 1.400
+  frac top>rand: 0.553
+  pred corr with ckpt: 1.0000
+seed 44 | test mixtures 2406
+  drop top-attention: median 0.2336 mean 0.6587
+  drop random:        median 0.1851 mean 0.4246
+  ratio of means: 1.551
+  ratio of medians: 1.262
+  frac top>rand: 0.498
+  pred corr with ckpt: 1.0000

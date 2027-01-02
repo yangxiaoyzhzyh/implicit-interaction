@@ -73,6 +73,14 @@ def spec_of(key):
     return EXTRA[key]
 
 
+def mole_fractions(r, kind):
+    """返回与 components() 顺序一致的原始摩尔分数列表。"""
+    if kind == 'drug':
+        return (list(eval(r['cmp_mole_fractions_solvent'])) +
+                list(eval(r['cmp_mole_fractions_drug'])))
+    return list(eval(r['cmp_mole_fractions']))
+
+
 def components(r, kind):
     """返回 [(compound_id, mole_fraction), ...]；长度不符返回 None。
 

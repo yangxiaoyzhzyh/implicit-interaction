@@ -34,7 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'common'))
 
-from spec import load_records, spec_of  # noqa: E402
+from spec import load_records, spec_of, mole_fractions  # noqa: E402
 
 CACHE = os.path.join(HERE, '_desc_cache.json')
 NDESC = len(Descriptors.descList)
@@ -77,8 +77,8 @@ def build(task, data_base, cache):
     for i in range(len(rows)):
         row = df.loc[rows[i]]
         k = len(comps[i])
-        if 'cmp_mole_fractions' in df.columns:
-            w = [float(v) for v in ast.literal_eval(row['cmp_mole_fractions'])]
+        if tk['kind'] == 'drug' or 'cmp_mole_fractions' in df.columns:
+            w = [float(v) for v in mole_fractions(row, tk['kind'])]
         else:
             w = [1.0 / k] * k
         w = (w[:k] + [0.0] * max(0, k - len(w)))
@@ -158,7 +158,7 @@ def main():
         if key not in sp:
             return np.array([], dtype=int)
         return np.array([pos[int(x)] for x in sp[key]
-                         if int(x) in pos and ok[pos[int(x)]]])
+                         if int(x) in pos and ok[pos[int(x)]]], dtype=int)
 
     # 与 engine.py 在 --no-early-stop 下的行为一致：npz 里的 val 并回训练集。
     # 组分数轴不使用验证集，这些样本同样满足 K<=train_max，属于合法训练数据。

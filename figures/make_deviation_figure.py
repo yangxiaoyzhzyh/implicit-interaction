@@ -151,8 +151,8 @@ def attn_weights(model, X, W, M):
         ax.set_axisbelow(True)
         ax.legend(loc='upper right', fontsize=6.2, frameon=False, handlelength=1.6,
                   borderaxespad=0.3)
-    axes[2].set_xlabel('mole fraction $w_i$')
-    axes[3].set_xlabel('mole fraction $w_i$')
+    axes[2].set_xlabel('real weight $w_i$')
+    axes[3].set_xlabel('real weight $w_i$')
     axes[0].set_ylabel('$\\alpha_i - w_i$')
     axes[2].set_ylabel('$\\alpha_i - w_i$')
     fig.tight_layout(pad=0.25)

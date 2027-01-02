@@ -30,7 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'common'))
 
-from spec import load_records, spec_of  # noqa: E402
+from spec import load_records, spec_of, mole_fractions  # noqa: E402
 
 
 def pearson(p, t):
@@ -63,8 +63,8 @@ def main():
     for i, r in enumerate(rows):
         row = df.loc[r]
         k = len(comps[i])
-        if 'cmp_mole_fractions' in df.columns:
-            w = [float(v) for v in ast.literal_eval(row['cmp_mole_fractions'])]
+        if tk['kind'] == 'drug' or 'cmp_mole_fractions' in df.columns:
+            w = [float(v) for v in mole_fractions(row, tk['kind'])]
         else:
             w = [1.0 / k] * k
         if len(w) > k:

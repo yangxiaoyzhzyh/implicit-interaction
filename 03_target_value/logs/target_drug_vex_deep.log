@@ -1,39 +1,43 @@
   按 y 分位划分: 训练 [-0.424, 1.007] (13358 条) / 测试 <-1.240 或 >1.477 (5342 条)
 tag=drug task=drug model=vex | train 13358 / test 5342 | feat 44 | cuda
   fit 12758 / val 600
-/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/transformer.py:529: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)
-  output = torch._nested_tensor_from_mask(
-  seed 42 ep   0 loss 0.9225 val R +0.3709
-  seed 42 ep  10 loss 0.4642 val R +0.7282
-  >> seed 42 knee 12 best ep 12 | val R +0.7282 | test R +0.8507 R2 +0.3409 MAE 1.3620
-     pred mean +0.272 vs true -0.103
-       K=2       n=  789  R +0.8192  MAE 1.5904
-       K=3       n= 4553  R +0.8632  MAE 1.3224
-       seen      n= 3956  R +0.8665  MAE 1.2527
-       unseen    n= 1386  R +0.8048  MAE 1.6739
+/root/miniconda3/lib/python3.12/site-packages/torch/nn/modules/transformer.py:408: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. (Triggered internally at ../aten/src/ATen/NestedTensorImpl.cpp:178.)
+  output = torch._nested_tensor_from_mask(output, src_key_padding_mask.logical_not(), mask_check=False)
+  seed 42 ep   0 loss 0.9222 val R +0.3724
+  seed 42 ep  10 loss 0.2071 val R +0.9137
+  seed 42 ep  20 loss 0.1223 val R +0.9649
+  >> seed 42 knee 22 best ep 20 | val R +0.9649 | test R +0.9064 R2 +0.4789 MAE 1.1724
+     pred mean +0.298 vs true -0.103
+       K=2       n=  789  R +0.8649  MAE 1.4371
+       K=3       n= 4553  R +0.9158  MAE 1.1265
+       seen      n= 3956  R +0.9560  MAE 1.0062
+       unseen    n= 1386  R +0.7327  MAE 1.6465
      wrote drug_vex_split_y.csv
-       K=2 (n= 789) R +0.8192
-       K=3 (n=4553) R +0.8632
-  seed 43 ep   0 loss 0.9148 val R +0.4766
-  seed 43 ep  10 loss 0.4716 val R +0.7266
-  >> seed 43 knee 15 best ep 13 | val R +0.7404 | test R +0.8490 R2 +0.3427 MAE 1.3735
-     pred mean +0.233 vs true -0.103
-       K=2       n=  789  R +0.8392  MAE 1.5610
-       K=3       n= 4553  R +0.8584  MAE 1.3410
-       seen      n= 3956  R +0.8632  MAE 1.2789
-       unseen    n= 1386  R +0.7712  MAE 1.6433
+       K=2 (n= 789) R +0.8649
+       K=3 (n=4553) R +0.9158
+  seed 43 ep   0 loss 0.9133 val R +0.4816
+  seed 43 ep  10 loss 0.2230 val R +0.9162
+  seed 43 ep  20 loss 0.1189 val R +0.9628
+  >> seed 43 knee 29 best ep 27 | val R +0.9689 | test R +0.8756 R2 +0.4731 MAE 1.1715
+     pred mean +0.267 vs true -0.103
+       K=2       n=  789  R +0.8737  MAE 1.3685
+       K=3       n= 4553  R +0.8761  MAE 1.1374
+       seen      n= 3956  R +0.9493  MAE 0.9856
+       unseen    n= 1386  R +0.5697  MAE 1.7020
      wrote drug_vex_split_y.csv
-       K=2 (n= 789) R +0.8392
-       K=3 (n=4553) R +0.8584
-  seed 44 ep   0 loss 0.9317 val R +0.4091
-  seed 44 ep  10 loss 0.4651 val R +0.7244
-  >> seed 44 knee 16 best ep 16 | val R +0.7422 | test R +0.6780 R2 +0.2191 MAE 1.4724
-     pred mean +0.299 vs true -0.103
-       K=2       n=  789  R +0.6703  MAE 1.7140
-       K=3       n= 4553  R +0.6925  MAE 1.4306
-       seen      n= 3956  R +0.8201  MAE 1.3116
-       unseen    n= 1386  R +0.2678  MAE 1.9315
+       K=2 (n= 789) R +0.8737
+       K=3 (n=4553) R +0.8761
+  seed 44 ep   0 loss 0.9313 val R +0.4101
+  seed 44 ep  10 loss 0.2159 val R +0.9012
+  seed 44 ep  20 loss 0.1269 val R +0.9419
+  seed 44 ep  30 loss 0.0922 val R +0.9736
+  >> seed 44 knee 35 best ep 35 | val R +0.9755 | test R +0.8541 R2 +0.4406 MAE 1.2043
+     pred mean +0.284 vs true -0.103
+       K=2       n=  789  R +0.8238  MAE 1.4471
+       K=3       n= 4553  R +0.8599  MAE 1.1622
+       seen      n= 3956  R +0.9261  MAE 1.0208
+       unseen    n= 1386  R +0.5911  MAE 1.7278
      wrote drug_vex_split_y.csv
-       K=2 (n= 789) R +0.6703
-       K=3 (n=4553) R +0.6925
-总用时 353s
+       K=2 (n= 789) R +0.8238
+       K=3 (n=4553) R +0.8599
+总用时 412s

@@ -1,4 +1,4 @@
 task,model,split,seed,knee,best_ep,val_R,test_R,test_R2,MAE,n_train,n_test
-drug,vex,composition,42,,final,,0.5830,-0.7098,1.0133,2490,24223
-drug,vex,composition,43,,final,,0.5723,-0.8434,1.0317,2490,24223
-drug,vex,composition,44,,final,,0.5418,-0.6948,0.9924,2490,24223
+drug,vex,composition,42,,final,,0.5895,-0.7402,1.0204,2490,24223
+drug,vex,composition,43,,final,,0.5774,-0.8366,1.0287,2490,24223
+drug,vex,composition,44,,final,,0.5509,-0.7442,1.0122,2490,24223
